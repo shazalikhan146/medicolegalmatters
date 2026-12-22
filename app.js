@@ -1,0 +1,76 @@
+const $ = s => document.querySelector(s);
+const st = { q: "", topic: null, group: null, psy: false, fresh: false, sav: false, sort: "date" };
+let items = [], saved = {}, last = 0;
+try { saved = JSON.parse(localStorage.getItem("mld-saved") || "{}"); last = +localStorage.getItem("mld-last") || 0; } catch (e) {}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmtMonth = d => new Date(d).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+
+function tally(key) {
+  const m = {};
+  items.forEach(i => (Array.isArray(i[key]) ? i[key] : [i[key]]).forEach(v => { if (v) m[v] = (m[v] || 0) + 1; }));
+  return Object.entries(m).sort((a, b) => b[1] - a[1]);
+}
+function picker(el, key, field) {
+  $(el).innerHTML = tally(field).map(([v, n]) => `<button data-k="${key}" data-v="${esc(v)}" class="${st[key] === v ? "on" : ""}">${esc(v)}<small>${n}</small></button>`).join("");
+}
+function render() {
+  const q = st.q.toLowerCase();
+  let r = items.filter(i =>
+    (!st.topic || i.topics.includes(st.topic)) && (!st.group || i.group === st.group) &&
+    (!st.psy || i.psych) && (!st.sav || saved[i.id]) && (!st.fresh || (last && Date.parse(i.added || i.date) > last)) &&
+    (!q || (i.title + " " + i.summary + " " + i.source).toLowerCase().includes(q)));
+  r.sort((a, b) => st.sort === "score" ? (b.score - a.score) || b.date.localeCompare(a.date) : b.date.localeCompare(a.date));
+  $("#count").textContent = `${r.length} of ${items.length} items`;
+  $("#nsav").textContent = Object.keys(saved).length;
+  picker("#topics", "topic", "topics"); picker("#groups", "group", "group");
+  let html = "", mo = "";
+  for (const i of r.slice(0, 300)) {
+    if (st.sort === "date" && fmtMonth(i.date) !== mo) { mo = fmtMonth(i.date); html += `<div class="mo">${mo}</div>`; }
+    const dt = new Date(i.date), isNew = last && Date.parse(i.added || i.date) > last;
+    html += `<article class="e${i.psych ? " p" : ""}"><div class="d"><b>${dt.getDate()}</b>${dt.toLocaleDateString("en-GB", { month: "short" })}</div><div>
+<h2><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a></h2>
+<p class="m">${isNew ? '<span class="n">New</span> · ' : ""}${esc(i.source)}${i.topics.length ? " · " + esc(i.topics.slice(0, 3).join(", ")) : ""}${i.psych ? ' · <span class="a">Psychiatry</span>' : ""}</p>
+${i.summary ? `<p class="x">${esc(i.summary)}</p>` : ""}</div>
+<button class="s${saved[i.id] ? " on" : ""}" data-id="${i.id}" aria-label="${saved[i.id] ? "Remove from saved" : "Save"}">${saved[i.id] ? "★" : "☆"}</button></article>`;
+  }
+  $("#list").innerHTML = html || '<p class="empty">Nothing matches these filters. Clear a filter or search term.</p>';
+}
+function route() {
+  const s = location.hash === "#sources";
+  $("#digest").hidden = s; $("#rail").hidden = s; $("#sources").hidden = !s;
+  $("#nav-s").className = s ? "on" : ""; $("#nav-d").className = s ? "" : "on";
+}
+async function load() {
+  try {
+    const [f, s] = await Promise.all([fetch("feed.json?" + Date.now()).then(r => r.json()), fetch("status.json?" + Date.now()).then(r => r.json()).catch(() => [])]);
+    items = f.items;
+    $("#upd").textContent = "Updated " + new Date(f.generated).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+    const ok = s.filter(x => x.ok).length;
+    $("#stat").innerHTML = `<tr><th>Source</th><th>Type</th><th>Status</th><th>Kept</th></tr>` + s.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.group)}</td><td class="${x.ok ? "" : "bad"}">${x.ok ? "OK" : esc(x.error || "Failed")}</td><td>${x.kept}</td></tr>`).join("") + `<tr><td colspan="4">${ok} of ${s.length} sources working</td></tr>`;
+    render();
+  } catch (e) { $("#upd").textContent = "Could not load the feed. Check your connection and reload."; }
+}
+$("#q").oninput = e => { st.q = e.target.value; render(); };
+$("#sort").onchange = e => { st.sort = e.target.value; render(); };
+$("#f-psy").onchange = e => { st.psy = e.target.checked; render(); };
+$("#f-new").onchange = e => { st.fresh = e.target.checked; render(); };
+$("#f-sav").onchange = e => { st.sav = e.target.checked; render(); };
+$("#rail").onclick = e => { const b = e.target.closest("button[data-k]"); if (b) { st[b.dataset.k] = st[b.dataset.k] === b.dataset.v ? null : b.dataset.v; render(); } };
+$("#list").onclick = e => {
+  const b = e.target.closest(".s"); if (!b) return;
+  const id = b.dataset.id; saved[id] ? delete saved[id] : (saved[id] = 1);
+  try { localStorage.setItem("mld-saved", JSON.stringify(saved)); } catch (x) {}
+  render();
+};
+document.addEventListener("visibilitychange", () => { if (document.hidden) try { localStorage.setItem("mld-last", Date.now()); } catch (x) {} });
+
+const PAUSE = [["The Anatomy Lesson of Dr Nicolaes Tulp", "Painting · Rembrandt, 1632", "A surgeon dissects an arm before Amsterdam physicians. The cadaver was an executed criminal, so law and medicine share the canvas.", "https://en.wikipedia.org/wiki/The_Anatomy_Lesson_of_Dr._Nicolaes_Tulp"], ["The Doctor", "Painting · Luke Fildes, 1887", "A physician keeps watch beside a sick child through the night, a Victorian image of clinical duty.", "https://en.wikipedia.org/wiki/The_Doctor_(Fildes)"], ["The Gross Clinic", "Painting · Thomas Eakins, 1875", "A surgeon lectures mid-operation in a crowded teaching theatre.", "https://en.wikipedia.org/wiki/The_Gross_Clinic"], ["A Rake's Progress", "Paintings and prints · William Hogarth", "The final scene is set in Bedlam, an early and unsparing view of mental illness and institutional care.", "https://en.wikipedia.org/wiki/A_Rake%27s_Progress"], ["The Four Stages of Cruelty", "Prints · William Hogarth, 1751", "A story that ends with a murderer's body dissected in an anatomy theatre, where punishment and medicine meet.", "https://en.wikipedia.org/wiki/The_Four_Stages_of_Cruelty"], ["Lady Justice", "Symbol and sculpture", "The blindfolded figure with scales and sword, familiar from courthouses including the Old Bailey.", "https://en.wikipedia.org/wiki/Lady_Justice"], ["Honoré Daumier", "Satirical lithographs", "Biting caricatures of lawyers and judges from 19th-century Paris.", "https://en.wikipedia.org/wiki/Honor%C3%A9_Daumier"], ["Science and Charity", "Painting · Pablo Picasso, 1897", "A doctor takes the pulse of a sick woman while a nun stands by, painted when Picasso was fifteen.", "https://en.wikipedia.org/wiki/Science_and_Charity"], ["Self-Portrait with Dr Arrieta", "Painting · Francisco Goya, 1820", "Goya paints himself ill and supported by the doctor who treated him.", "https://en.wikipedia.org/wiki/Self-Portrait_with_Dr_Arrieta"], ["Vitruvian Man", "Drawing · Leonardo da Vinci, c. 1490", "The study of human proportion that became an emblem of medicine and anatomy.", "https://en.wikipedia.org/wiki/Vitruvian_Man"], ["John Clare", "Poet · 1793 to 1864", "The 'peasant poet' who spent his last decades in asylum care and kept writing about the natural world.", "https://en.wikipedia.org/wiki/John_Clare"], ["John Keats", "Poet · 1795 to 1821", "He trained as a surgeon-apothecary at Guy's Hospital before giving his life to poetry.", "https://en.wikipedia.org/wiki/John_Keats"], ["Oliver Wendell Holmes Sr.", "Physician and poet · 1809 to 1894", "An anatomist and writer whose son became one of the great US judges.", "https://en.wikipedia.org/wiki/Oliver_Wendell_Holmes_Sr."], ["William Cowper", "Poet · 1731 to 1800", "His breakdowns led to treatment in a private asylum, and he wrote some of his best-loved verse afterwards.", "https://en.wikipedia.org/wiki/William_Cowper"], ["Craiglockhart War Hospital", "War poetry and psychiatry", "Where Wilfred Owen and Siegfried Sassoon met the psychiatrist W. H. R. Rivers while being treated for shell shock.", "https://en.wikipedia.org/wiki/Craiglockhart_War_Hospital"], ["The Merchant of Venice", "Play · William Shakespeare", "Contains Portia's courtroom scene, where mercy is set against the strict letter of a contract.", "https://en.wikipedia.org/wiki/The_Merchant_of_Venice"], ["Trial by Jury", "Comic opera · Gilbert and Sullivan, 1875", "A breach-of-promise trial played for laughs, with a judge who has his own ideas about justice.", "https://en.wikipedia.org/wiki/Trial_by_Jury"], ["Jarndyce and Jarndyce", "Novel · Charles Dickens, Bleak House", "The fictional Chancery case that grinds on for generations and swallows everything around it.", "https://en.wikipedia.org/wiki/Jarndyce_and_Jarndyce"], ["Strange Case of Dr Jekyll and Mr Hyde", "Novella · R. L. Stevenson, 1886", "A lawyer narrator investigates a doctor's secret, so both professions share the story.", "https://en.wikipedia.org/wiki/Strange_Case_of_Dr_Jekyll_and_Mr_Hyde"], ["The Yellow Wallpaper", "Short story · Charlotte Perkins Gilman, 1892", "A woman confined to a 'rest cure' by her physician husband, a landmark in writing about medical authority.", "https://en.wikipedia.org/wiki/The_Yellow_Wallpaper"], ["The Hippocratic Oath", "Ancient text", "The oldest and best-known statement of medical ethics, still echoed in modern professional codes.", "https://en.wikipedia.org/wiki/Hippocratic_Oath"]];
+let pz = Math.floor(Date.now() / 864e5) % PAUSE.length;
+function renderPause() {
+  const [t, k, b, u] = PAUSE[pz % PAUSE.length];
+  $("#pause").innerHTML = `<span class="k">Pause</span> <a href="${u}" target="_blank" rel="noopener noreferrer">${esc(t)}</a> <span class="t">${esc(k)}</span> <span class="b">${esc(b)}</span> <button id="pz" type="button">Another ↻</button>`;
+  $("#pz").onclick = () => { pz++; renderPause(); };
+}
+renderPause();
+addEventListener("hashchange", route); route(); load();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

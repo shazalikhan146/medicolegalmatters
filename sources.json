@@ -1,0 +1,383 @@
+{
+ "contactEmail": "CHANGE-ME@example.com",
+ "maxAgeDays": 150,
+ "newsWindow": "30d",
+ "feeds": [
+  {
+   "name": "Mental Capacity Law and Policy",
+   "group": "Blogs",
+   "trust": "high",
+   "url": "https://www.mentalcapacitylawandpolicy.org.uk/feed/"
+  },
+  {
+   "name": "Mental Health Law Online",
+   "group": "Case law",
+   "trust": "high",
+   "url": "https://forum.mentalhealthlaw.co.uk/c/updates/mhlo-updates/10.rss"
+  },
+  {
+   "name": "Mental Health Law Online (all topics)",
+   "group": "Case law",
+   "trust": "high",
+   "url": "https://forum.mentalhealthlaw.co.uk/latest.rss"
+  },
+  {
+   "name": "mentalhealthcop",
+   "group": "Blogs",
+   "trust": "high",
+   "url": "https://www.mentalhealthcop.co.uk/feed/"
+  },
+  {
+   "name": "Civil Litigation Brief",
+   "group": "Blogs",
+   "trust": "general",
+   "url": "https://www.civillitigationbrief.com/feed/"
+  },
+  {
+   "name": "Open Justice Court of Protection Project",
+   "group": "Blogs",
+   "trust": "high",
+   "url": "https://openjusticecourtofprotection.org/feed/"
+  },
+  {
+   "name": "The Transparency Project",
+   "group": "Blogs",
+   "trust": "general",
+   "url": "https://www.transparencyproject.org.uk/feed/"
+  },
+  {
+   "name": "Inner Temple Library: Court of Protection",
+   "group": "Blogs",
+   "trust": "high",
+   "url": "https://www.innertemplelibrary.com/category/court-of-protection/feed/"
+  },
+  {
+   "name": "Doughty Street Chambers Insights",
+   "group": "Chambers",
+   "trust": "general",
+   "url": "https://insights.doughtystreet.co.uk/rss"
+  },
+  {
+   "name": "Legal Futures",
+   "group": "News",
+   "trust": "general",
+   "url": "https://www.legalfutures.co.uk/feed"
+  },
+  {
+   "name": "Judiciary.uk",
+   "group": "Courts",
+   "trust": "general",
+   "url": "https://www.judiciary.uk/feed/"
+  },
+  {
+   "name": "National Archives: Court of Protection",
+   "group": "Case law",
+   "trust": "high",
+   "url": "https://caselaw.nationalarchives.gov.uk/atom.xml?court=ewcop"
+  },
+  {
+   "name": "National Archives: Supreme Court",
+   "group": "Case law",
+   "trust": "general",
+   "url": "https://caselaw.nationalarchives.gov.uk/atom.xml?court=uksc"
+  },
+  {
+   "name": "National Archives: Upper Tribunal (AAC) mental health",
+   "group": "Case law",
+   "trust": "general",
+   "url": "https://caselaw.nationalarchives.gov.uk/atom.xml?court=ukut/aac&query=mental+health"
+  },
+  {
+   "name": "GOV.UK: mental capacity",
+   "group": "Policy",
+   "trust": "high",
+   "url": "https://www.gov.uk/search/all.atom?keywords=mental+capacity&order=updated-newest"
+  },
+  {
+   "name": "GOV.UK: Mental Health Act",
+   "group": "Policy",
+   "trust": "high",
+   "url": "https://www.gov.uk/search/all.atom?keywords=mental+health+act&order=updated-newest"
+  },
+  {
+   "name": "GOV.UK: expert witness",
+   "group": "Policy",
+   "trust": "high",
+   "url": "https://www.gov.uk/search/all.atom?keywords=expert+witness&order=updated-newest"
+  },
+  {
+   "name": "MDU press releases",
+   "group": "Defence unions",
+   "trust": "general",
+   "type": "html",
+   "url": "https://www.themdu.com/press-centre/press-releases",
+   "pattern": "/press-centre/"
+  },
+  {
+   "name": "MPS articles and news",
+   "group": "Defence unions",
+   "trust": "general",
+   "type": "html",
+   "url": "https://www.medicalprotection.org/uk/articles",
+   "pattern": "/uk/articles/"
+  },
+  {
+   "name": "MDDUS news and views",
+   "group": "Defence unions",
+   "trust": "general",
+   "type": "html",
+   "url": "https://www.mddus.com/about-us/media-centre",
+   "pattern": "/about-us/media-centre/|/news"
+  },
+  {
+   "name": "Bond Solon news and insights",
+   "group": "Experts",
+   "trust": "general",
+   "type": "html",
+   "url": "https://www.bondsolon.com/news-and-insights/",
+   "pattern": "/news-and-insights/"
+  }
+ ],
+ "news": [
+  "\"Court of Protection\" judgment",
+  "\"Mental Capacity Act\"",
+  "\"Mental Health Act\" tribunal OR detention OR reform",
+  "\"deprivation of liberty\" Supreme Court AGNI",
+  "\"expert witness\" psychiatrist court",
+  "\"expert evidence\" medical report court judgment",
+  "\"expert witness\" artificial intelligence disclosure court",
+  "fraudulent medical reports claims court",
+  "clinical negligence psychiatric claim judgment",
+  "site:39essex.com mental capacity",
+  "site:5essexchambers.co.uk mental capacity OR mental health",
+  "site:serjeantsinn.com mental health OR capacity",
+  "site:doughtystreet.co.uk mental health OR capacity",
+  "site:kennedyslaw.com expert evidence",
+  "site:bevanbrittan.com mental health OR capacity",
+  "site:irwinmitchell.com mental capacity OR court of protection",
+  "site:capsticks.com mental health",
+  "site:ewi.org.uk expert witness",
+  "site:bondsolon.com expert witness",
+  "site:lawgazette.co.uk expert witness",
+  "site:themdu.com",
+  "site:medicalprotection.org",
+  "site:mddus.com",
+  "MDU OR MPS OR MDDUS clinical negligence reform OR GMC OR inquest",
+  "\"Bond Solon\" expert witness survey OR conference OR guidance"
+ ],
+ "europepmc": [
+  "(\"expert witness\" OR \"mental capacity\" OR \"Mental Health Act\" OR \"medico-legal\" OR \"capacity assessment\" OR \"fitness to plead\" OR \"deprivation of liberty\") AND (psychiatry OR psychiatric OR \"mental health\")"
+ ],
+ "crossref": [
+  {
+   "name": "Journal of Mental Health Law",
+   "container": "Journal of Mental Health Law"
+  },
+  {
+   "name": "Medico-Legal Journal",
+   "container": "Medico-Legal Journal"
+  },
+  {
+   "name": "BJPsych Bulletin",
+   "container": "BJPsych Bulletin"
+  },
+  {
+   "name": "BJPsych Advances",
+   "container": "BJPsych Advances"
+  },
+  {
+   "name": "Journal of Forensic Psychiatry & Psychology",
+   "container": "The Journal of Forensic Psychiatry & Psychology"
+  },
+  {
+   "name": "Medicine, Science and the Law",
+   "container": "Medicine, Science and the Law"
+  },
+  {
+   "name": "Journal of Medical Ethics",
+   "container": "Journal of Medical Ethics"
+  }
+ ],
+ "keywords": {
+  "include": [
+   "expert witness",
+   "expert evidence",
+   "expert report",
+   "medical report",
+   "medico-legal",
+   "medicolegal",
+   "part 35",
+   "cpr 35",
+   "court of protection",
+   "ewcop",
+   "mental capacity",
+   "lacks capacity",
+   "lack capacity",
+   "capacity assessment",
+   "litigation capacity",
+   "testamentary capacity",
+   "mental health act",
+   "mental health bill",
+   "mental health tribunal",
+   "first-tier tribunal (mental health)",
+   "deprivation of liberty",
+   "dols",
+   "liberty protection",
+   "agni",
+   "cheshire west",
+   "section 117",
+   "s117",
+   "community treatment order",
+   "restriction order",
+   "hospital order",
+   "unfit to plead",
+   "fit to plead",
+   "fitness to plead",
+   "diminished responsibility",
+   "insanity",
+   "best interests",
+   "psychiatr",
+   "forensic mental",
+   "clinical negligence",
+   "medical negligence",
+   "psychiatric injury",
+   "fraudulent medical",
+   "code of practice",
+   "independent mental health advocate",
+   "imha",
+   "nearest relative",
+   "nominated person",
+   "gmc",
+   "general medical council",
+   "medical practitioners tribunal",
+   "fitness to practise",
+   "inquest",
+   "coroner",
+   "indemnity",
+   "duty of candour",
+   "clinical negligence reform",
+   "negligence",
+   "medical defence",
+   "consent",
+   "confidentiality",
+   "regulat",
+   "bond solon",
+   "expert survey",
+   "expert witness survey",
+   "expert conference",
+   "witness training",
+   "litigants in person"
+  ],
+  "psych": [
+   "psychiatr",
+   "psycholog",
+   "mental health",
+   "mental disorder",
+   "schizophren",
+   "bipolar",
+   "psychos",
+   "personality disorder",
+   "autism",
+   "mental health act",
+   "tribunal",
+   "detain",
+   "detention",
+   "forensic",
+   "diminished responsibility",
+   "insanity",
+   "fit to plead",
+   "fitness to plead",
+   "capacity assessment",
+   "mental capacity",
+   "section 117",
+   "community treatment"
+  ],
+  "topics": {
+   "Court of Protection": [
+    "court of protection",
+    "ewcop",
+    "best interests",
+    "deputy",
+    "lasting power"
+   ],
+   "Mental health law": [
+    "mental health act",
+    "mental health tribunal",
+    "section 117",
+    "s117",
+    "community treatment",
+    "restriction order",
+    "hospital order",
+    "nearest relative",
+    "imha"
+   ],
+   "Capacity": [
+    "mental capacity",
+    "capacity assessment",
+    "lack capacity",
+    "lacks capacity",
+    "litigation capacity",
+    "testamentary capacity"
+   ],
+   "Deprivation of liberty": [
+    "deprivation of liberty",
+    "dols",
+    "agni",
+    "liberty protection",
+    "cheshire west"
+   ],
+   "Expert evidence": [
+    "expert witness",
+    "expert evidence",
+    "expert report",
+    "medical report",
+    "part 35",
+    "cpr 35",
+    "medico-legal",
+    "medicolegal",
+    "bond solon",
+    "expert witness survey",
+    "expert conference"
+   ],
+   "Clinical negligence": [
+    "clinical negligence",
+    "medical negligence",
+    "psychiatric injury",
+    "bolam",
+    "montgomery"
+   ],
+   "Criminal and forensic": [
+    "unfit to plead",
+    "fit to plead",
+    "fitness to plead",
+    "diminished responsibility",
+    "insanity",
+    "hospital order",
+    "forensic"
+   ],
+   "Policy and reform": [
+    "mental health bill",
+    "consultation",
+    "guidance",
+    "law commission",
+    "code of practice",
+    "reform"
+   ],
+   "Regulation and defence": [
+    "gmc",
+    "general medical council",
+    "medical practitioners tribunal",
+    "fitness to practise",
+    "indemnity",
+    "inquest",
+    "coroner",
+    "duty of candour",
+    "medical defence",
+    "mdu",
+    "mps",
+    "mddus",
+    "medical protection"
+   ]
+  }
+ }
+}

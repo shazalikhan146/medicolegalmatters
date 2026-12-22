@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>MedicoLegalMatters</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MedicoLegal">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><h1>MedicoLegalMatters</h1><p id="upd">Loading…</p></div>
+  <nav><a href="#" id="nav-d">Digest</a><a href="#sources" id="nav-s">Sources</a></nav>
+</header>
+<main>
+  <aside id="rail">
+    <details open><summary>Filters</summary>
+      <label class="tg"><input type="checkbox" id="f-psy"> Relevant to psychiatrists</label>
+      <label class="tg"><input type="checkbox" id="f-new"> New since last visit</label>
+      <label class="tg"><input type="checkbox" id="f-sav"> Saved only (<span id="nsav">0</span>)</label>
+      <h3>Topic</h3><div id="topics" class="pick"></div>
+      <h3>Source type</h3><div id="groups" class="pick"></div>
+    </details>
+  </aside>
+  <section id="digest">
+    <div id="pause"></div>
+    <div class="tools"><input id="q" type="search" placeholder="Search titles, summaries, citations" aria-label="Search"><select id="sort" aria-label="Sort"><option value="date">Newest first</option><option value="score">Most relevant</option></select></div>
+    <p id="count" class="cnt"></p>
+    <div id="list"></div>
+  </section>
+  <section id="sources" hidden>
+    <p class="cnt">Each source is checked on every update. A failing source usually means its feed address changed: edit <code>config/sources.json</code>.</p>
+    <table id="stat"></table>
+  </section>
+</main>
+<footer>Headlines and short excerpts link to the original publisher. Summaries are automated and are not legal advice.</footer>
+<script src="app.js"></script>
+</body>
+</html>

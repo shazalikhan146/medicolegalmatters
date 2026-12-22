@@ -1,0 +1,17 @@
+{
+  "name": "medicolegalmatters",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Medico-legal news aggregator PWA for UK expert witnesses",
+  "scripts": {
+    "build:feed": "node build-feed.mjs",
+    "serve": "npx serve _site"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
