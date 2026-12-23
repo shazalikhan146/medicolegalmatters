@@ -11,6 +11,8 @@ a{color:inherit}
 nav{display:flex;gap:22px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
 nav a{text-decoration:none;color:var(--mut);padding:4px 0;border-bottom:2px solid transparent}
 nav a:hover{color:var(--ink)}
+#refresh{font:inherit;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;background:none;border:1px solid var(--ink);color:var(--ink);padding:5px 12px;border-radius:2px;cursor:pointer}
+#refresh:disabled{opacity:.6;cursor:wait}
 nav a.on{color:var(--ink);border-bottom-color:var(--ac)}
 #band{background:var(--panel);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .bw{max-width:1040px;margin:0 auto;padding:14px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -36,6 +38,7 @@ h3{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercas
 #pause{padding:12px 0;border-bottom:1px solid var(--rule);font-size:.82rem;line-height:1.45;color:var(--mut)}
 #pause .k{color:var(--am);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.7rem;margin-right:4px}
 #pause a{color:var(--ink);font-size:.95rem;font-weight:600}
+#pause img{width:56px;height:56px;object-fit:cover;border-radius:2px;vertical-align:middle;margin:0 6px}
 #pause .t{color:var(--ac)}
 #pause button{font:inherit;background:none;border:1px solid var(--rule);color:var(--mut);border-radius:99px;padding:1px 9px;margin-left:4px;cursor:pointer}
 .mo{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:24px 0 0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
