@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>MedicoLegalMatters</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f6b6b">
+<meta name="theme-color" content="#243b53">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -13,10 +13,16 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div><h1>MedicoLegalMatters</h1><p id="upd">Loading…</p></div>
-  <nav><a href="#" id="nav-d">Digest</a><a href="#sources" id="nav-s">Sources</a></nav>
+<header class="top">
+  <a class="brand" href="#" id="brand">MedicoLegalMatters</a>
+  <nav><a href="#" id="nav-d">Digest</a><a href="#sources" id="nav-s">Sources</a><a href="https://www.medicolegalassessments.co.uk/" target="_blank" rel="noopener noreferrer">Main website</a></nav>
 </header>
+<div id="band"><div class="bw">
+  <input id="q" type="search" placeholder="Search cases, topics, citations" aria-label="Search">
+  <div id="seg" role="group" aria-label="Region"><button type="button" data-r="all" class="on">All</button><button type="button" data-r="UK">UK</button><button type="button" data-r="International">International</button></div>
+  <select id="sort" aria-label="Sort"><option value="date">Newest first</option><option value="score">Most relevant</option></select>
+</div></div>
+<div class="intro"><h1>Medico-legal news for expert witnesses</h1><p id="upd">Loading…</p></div>
 <main>
   <aside id="rail">
     <details open><summary>Filters</summary>
@@ -29,16 +35,15 @@
   </aside>
   <section id="digest">
     <div id="pause"></div>
-    <div class="tools"><input id="q" type="search" placeholder="Search titles, summaries, citations" aria-label="Search"><select id="sort" aria-label="Sort"><option value="date">Newest first</option><option value="score">Most relevant</option></select></div>
     <p id="count" class="cnt"></p>
     <div id="list"></div>
   </section>
   <section id="sources" hidden>
-    <p class="cnt">Each source is checked on every update. A failing source usually means its feed address changed: edit <code>config/sources.json</code>.</p>
+    <p class="cnt">Each source is checked on every update. A failing source usually means its feed address changed: edit <code>sources.json</code>.</p>
     <table id="stat"></table>
   </section>
 </main>
-<footer>Headlines and short excerpts link to the original publisher. Summaries are automated and are not legal advice.</footer>
+<footer>Headlines and short excerpts link to the original publisher. Summaries are automated and are not legal advice. A service of <a href="https://www.medicolegalassessments.co.uk/" target="_blank" rel="noopener noreferrer">Medico-Legal Assessments</a>.</footer>
 <script src="app.js"></script>
 </body>
 </html>

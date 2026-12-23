@@ -10,6 +10,7 @@ const OUT = process.env.OUT_DIR || root;
 const UA = "MedicoLegalMatters/1.0 (personal news reader; " + (cfg.contactEmail || "") + ")";
 const NOW = Date.now(), MAXAGE = (cfg.maxAgeDays || 150) * 864e5;
 const { include, psych, topics } = cfg.keywords;
+const UKM = cfg.keywords.uk || [], INTM = cfg.keywords.intl || [];
 const xp = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_", textNodeName: "#t" });
 const arr = x => (x == null ? [] : Array.isArray(x) ? x : [x]);
 const txt = x => (x == null ? "" : typeof x === "object" ? (x["#t"] ?? "") : String(x));
@@ -78,8 +79,8 @@ const jobs = [
   ...cfg.feeds.map(f => ({ ...f, load: async () => (f.type === "html" ? parseHtml(await get(f.url), f) : parseFeed(await get(f.url))) })),
   ...cfg.news.map(q => ({ name: "News search: " + q, group: "Discovery", trust: "general", discover: true,
     load: async () => parseFeed(await get(`https://news.google.com/rss/search?q=${enc(q + " when:" + (cfg.newsWindow || "30d"))}&hl=en-GB&gl=GB&ceid=GB:en`)) })),
-  ...(cfg.europepmc || []).map((q, i) => ({ name: "Europe PMC search " + (i + 1), group: "Journals", trust: "high", load: () => europePmc(q) })),
-  ...(cfg.crossref || []).map(c => ({ name: c.name, group: "Journals", trust: "general", load: () => crossref(c) }))
+  ...(cfg.europepmc || []).map((q, i) => ({ name: "Europe PMC search " + (i + 1), group: "Journals", trust: "high", region: "International", load: () => europePmc(q) })),
+  ...(cfg.crossref || []).map(c => ({ name: c.name, group: "Journals", trust: "general", region: c.region, load: () => crossref(c) }))
 ];
 
 const results = [], status = [];
@@ -109,7 +110,10 @@ for (const { job, raw } of results) {
     if (job.trust !== "high" && !score) continue;
     const topicList = Object.entries(topics).filter(([, kws]) => count(text, kws)).map(([k]) => k);
     if (job.group === "Journals") topicList.push("Research");
-    const item = { id: createHash("sha1").update(normUrl(r.url)).digest("hex").slice(0, 12), title: clip(title, 220), url: r.url, date: new Date(t).toISOString(), source, group: job.group, summary: clip(r.summary), topics: topicList, dateUnknown: r.dateUnknown || undefined, psych: count(text, psych) >= 2 || (score && count(text, psych) >= 1 && /psychiatr|mental/.test(text)), score };
+    let host = ""; try { host = new URL(r.url).hostname; } catch {}
+    const ukN = count(text, UKM) + (/\.uk$/.test(host) ? 2 : 0), intN = count(text, INTM);
+    const region = intN > ukN ? "International" : ukN > intN ? "UK" : (job.region || "UK");
+    const item = { id: createHash("sha1").update(normUrl(r.url)).digest("hex").slice(0, 12), title: clip(title, 220), url: r.url, date: new Date(t).toISOString(), source, group: job.group, summary: clip(r.summary), topics: topicList, region, dateUnknown: r.dateUnknown || undefined, psych: count(text, psych) >= 2 || (score && count(text, psych) >= 1 && /psychiatr|mental/.test(text)), score };
     const key = title.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 80);
     const prev = byTitle.get(key);
     if (!prev || (prev.group === "Discovery" && job.group !== "Discovery")) { byTitle.set(key, item); if (st) st.kept++; }

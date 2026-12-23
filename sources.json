@@ -171,31 +171,38 @@
  "crossref": [
   {
    "name": "Journal of Mental Health Law",
-   "container": "Journal of Mental Health Law"
+   "container": "Journal of Mental Health Law",
+   "region": "UK"
   },
   {
    "name": "Medico-Legal Journal",
-   "container": "Medico-Legal Journal"
+   "container": "Medico-Legal Journal",
+   "region": "UK"
   },
   {
    "name": "BJPsych Bulletin",
-   "container": "BJPsych Bulletin"
+   "container": "BJPsych Bulletin",
+   "region": "UK"
   },
   {
    "name": "BJPsych Advances",
-   "container": "BJPsych Advances"
+   "container": "BJPsych Advances",
+   "region": "UK"
   },
   {
    "name": "Journal of Forensic Psychiatry & Psychology",
-   "container": "The Journal of Forensic Psychiatry & Psychology"
+   "container": "The Journal of Forensic Psychiatry & Psychology",
+   "region": "International"
   },
   {
    "name": "Medicine, Science and the Law",
-   "container": "Medicine, Science and the Law"
+   "container": "Medicine, Science and the Law",
+   "region": "UK"
   },
   {
    "name": "Journal of Medical Ethics",
-   "container": "Journal of Medical Ethics"
+   "container": "Journal of Medical Ethics",
+   "region": "UK"
   }
  ],
  "keywords": {
@@ -378,6 +385,75 @@
     "mddus",
     "medical protection"
    ]
-  }
+  },
+  "uk": [
+   "england",
+   "wales",
+   "scotland",
+   "northern ireland",
+   "united kingdom",
+   " uk ",
+   "(uk)",
+   "british",
+   "nhs",
+   "gmc",
+   "general medical council",
+   "court of protection",
+   "ewcop",
+   "ewhc",
+   "ewca",
+   "ewfc",
+   "uksc",
+   "ukut",
+   "first-tier tribunal",
+   "mental capacity act",
+   "mental health act 1983",
+   "mental health act 2025",
+   "cpr ",
+   "part 35",
+   "high court",
+   "court of appeal",
+   "westminster",
+   "london",
+   "home office",
+   "ministry of justice",
+   "royal college of psychiatrists",
+   "legal aid agency",
+   "coroner"
+  ],
+  "intl": [
+   "united states",
+   "u.s.",
+   "american",
+   "supreme court of canada",
+   "canada",
+   "canadian",
+   "ontario",
+   "british columbia",
+   "australia",
+   "australian",
+   "new south wales",
+   "queensland",
+   "new zealand",
+   "south africa",
+   "india",
+   "singapore",
+   "hong kong",
+   "germany",
+   "france",
+   "netherlands",
+   "european union",
+   "republic of ireland",
+   "dublin",
+   "california",
+   "new york",
+   "texas",
+   "florida",
+   "jaapl",
+   "daubert",
+   "who ",
+   "global",
+   "worldwide"
+  ]
  }
 }

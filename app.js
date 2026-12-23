@@ -1,5 +1,5 @@
 const $ = s => document.querySelector(s);
-const st = { q: "", topic: null, group: null, psy: false, fresh: false, sav: false, sort: "date" };
+const st = { region: "all", q: "", topic: null, group: null, psy: false, fresh: false, sav: false, sort: "date" };
 let items = [], saved = {}, last = 0;
 try { saved = JSON.parse(localStorage.getItem("mld-saved") || "{}"); last = +localStorage.getItem("mld-last") || 0; } catch (e) {}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -16,10 +16,11 @@ function picker(el, key, field) {
 function render() {
   const q = st.q.toLowerCase();
   let r = items.filter(i =>
-    (!st.topic || i.topics.includes(st.topic)) && (!st.group || i.group === st.group) &&
+    (st.region === "all" || (i.region || "UK") === st.region) && (!st.topic || i.topics.includes(st.topic)) && (!st.group || i.group === st.group) &&
     (!st.psy || i.psych) && (!st.sav || saved[i.id]) && (!st.fresh || (last && Date.parse(i.added || i.date) > last)) &&
     (!q || (i.title + " " + i.summary + " " + i.source).toLowerCase().includes(q)));
   r.sort((a, b) => st.sort === "score" ? (b.score - a.score) || b.date.localeCompare(a.date) : b.date.localeCompare(a.date));
+  document.querySelectorAll("#seg button").forEach(b => b.classList.toggle("on", b.dataset.r === st.region));
   $("#count").textContent = `${r.length} of ${items.length} items`;
   $("#nsav").textContent = Object.keys(saved).length;
   picker("#topics", "topic", "topics"); picker("#groups", "group", "group");
@@ -29,7 +30,7 @@ function render() {
     const dt = new Date(i.date), isNew = last && Date.parse(i.added || i.date) > last;
     html += `<article class="e${i.psych ? " p" : ""}"><div class="d"><b>${dt.getDate()}</b>${dt.toLocaleDateString("en-GB", { month: "short" })}</div><div>
 <h2><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.title)}</a></h2>
-<p class="m">${isNew ? '<span class="n">New</span> · ' : ""}${esc(i.source)}${i.topics.length ? " · " + esc(i.topics.slice(0, 3).join(", ")) : ""}${i.psych ? ' · <span class="a">Psychiatry</span>' : ""}</p>
+<p class="m">${isNew ? '<span class="n">New</span> · ' : ""}${esc(i.source)}${(i.region || "UK") === "International" ? ' · <span class="a2">International</span>' : ""}${i.topics.length ? " · " + esc(i.topics.slice(0, 3).join(", ")) : ""}${i.psych ? ' · <span class="a">Psychiatry</span>' : ""}</p>
 ${i.summary ? `<p class="x">${esc(i.summary)}</p>` : ""}</div>
 <button class="s${saved[i.id] ? " on" : ""}" data-id="${i.id}" aria-label="${saved[i.id] ? "Remove from saved" : "Save"}">${saved[i.id] ? "★" : "☆"}</button></article>`;
   }
@@ -37,7 +38,7 @@ ${i.summary ? `<p class="x">${esc(i.summary)}</p>` : ""}</div>
 }
 function route() {
   const s = location.hash === "#sources";
-  $("#digest").hidden = s; $("#rail").hidden = s; $("#sources").hidden = !s;
+  $("#band").hidden = s; $("#digest").hidden = s; $("#rail").hidden = s; $("#sources").hidden = !s;
   $("#nav-s").className = s ? "on" : ""; $("#nav-d").className = s ? "" : "on";
 }
 async function load() {
@@ -51,6 +52,7 @@ async function load() {
   } catch (e) { $("#upd").textContent = "Could not load the feed. Check your connection and reload."; }
 }
 $("#q").oninput = e => { st.q = e.target.value; render(); };
+$("#seg").onclick = e => { const b = e.target.closest("button[data-r]"); if (b) { st.region = b.dataset.r; render(); } };
 $("#sort").onchange = e => { st.sort = e.target.value; render(); };
 $("#f-psy").onchange = e => { st.psy = e.target.checked; render(); };
 $("#f-new").onchange = e => { st.fresh = e.target.checked; render(); };
